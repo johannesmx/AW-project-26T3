@@ -28,7 +28,7 @@ type AuthContextValue = {
   refreshSession: (signal?: AbortSignal) => Promise<AuthUser | null>
 }
 
-const API_BASE_URL = ''
+const API_BASE_URL = import.meta.env.VITE_API_URL
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 

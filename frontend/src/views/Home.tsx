@@ -25,7 +25,7 @@ type ApiResponse<T> = {
   data: T
 }
 
-const API_BASE_URL = ''
+const API_BASE_URL = import.meta.env.VITE_API_URL
 
 export function Home() {
   const [items, setItems] = useState<Item[]>([])
@@ -34,7 +34,6 @@ export function Home() {
 
   useEffect(() => {
     document.title = 'Welcome to Verdictly'
-
     const controller = new AbortController()
 
     async function loadData() {

@@ -42,9 +42,9 @@ export function Header(props: HeaderProps) {
         navigate(`/search/${queryString}`)
     }
 
-    useEffect( () => {
-       console.log(user)
-    }, [isAuthenticated,user])
+    // useEffect( () => {
+    //    //console.log(user)
+    // }, [isAuthenticated,user])
 
 
     return (
