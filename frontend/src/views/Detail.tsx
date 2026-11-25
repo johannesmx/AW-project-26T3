@@ -9,7 +9,6 @@ import Alert from 'react-bootstrap/Alert'
 import Spinner from 'react-bootstrap/Spinner'
 import { useAuth } from '../hooks/useAuth'
 
-// import { StarRatingDisplay } from '../components/StarRatingDisplay'
 import { StarRatingInput } from '../components/StarRatingInput'
 
 import React, { useState, useEffect } from 'react'
@@ -41,7 +40,7 @@ const emptyProduct: ProductDetail = {
     Caption: '',
 }
 
-const API_BASE_URL = ''
+const API_BASE_URL = import.meta.env.VITE_API_URL
 
 export function Detail() {
     const { productid } = useParams()

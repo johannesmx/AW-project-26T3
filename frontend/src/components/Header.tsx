@@ -27,6 +27,8 @@ export function Header(props: HeaderProps) {
         { name: 'Logout', path: '/logout'}
     ]
 
+    const API_BASE_URL = import.meta.env.VITE_API_URL
+
     const NavItems = NavObjects.map( (item,key) => {
         return (
             <Nav.Link key={key} as={NavLink} to={item.path} href={item.path}>{item.name}</Nav.Link>
@@ -39,7 +41,7 @@ export function Header(props: HeaderProps) {
         event.preventDefault()
         const data = new FormData(event.target)
         const queryString = data.get('query')
-        navigate(`/search/${queryString}`)
+        navigate(`${API_BASE_URL}/search/${queryString}`)
     }
 
     // useEffect( () => {
