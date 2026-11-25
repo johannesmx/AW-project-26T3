@@ -21,11 +21,11 @@ class UserController
         $this->db = $db ?? (new Database())->getConnection();
         $this->jwt = $jwt ?? new JwtService();
     }
-
+    // create an account for the user
     public function register(string $username, string $email, string $password): array
     {
-        $name = trim($username);
-        $email = trim($email);
+        $name = strtolower( trim($username) );
+        $email = strtolower( trim($email) );
         if (
             !Validator::validateUserName($name) || 
             !Validator::validateEmail($email) || 
@@ -102,6 +102,14 @@ class UserController
         }
     }
 
+    public function isUserUnique ( string $user ) {
+        // turn the username to all lowercase
+        $username = strtolower( trim($user));
+        // check if the user exists in the database
+        
+    }
+
+    // validate the account of an exisiting user (login)
     public function login(string $email, string $password): array {
         $email = trim($email);
         // get user account and username from database
@@ -154,6 +162,7 @@ class UserController
         }
     }
 
+    // Validate a user's token
     public function me(?string $cookieToken): array
     {
         if (!$cookieToken) {
@@ -174,12 +183,14 @@ class UserController
         ]);
     }
 
+    // Invalidate the user's session token
     public function logout(): array
     {
         $this->jwt->clearAuthCookie();
         return $this->sendResponse(true, null, []);
     }
 
+    // create a cookie after user is authenticated
     private function issueSessionCookie(array $user): void
     {
         $token = $this->jwt->issueToken([
@@ -190,6 +201,7 @@ class UserController
         $this->jwt->setAuthCookie($token);
     }
 
+    // send response back
     private function sendResponse(bool $status, ?string $message = null, ?array $data = [] ):array
     {
         return [
