@@ -140,7 +140,7 @@ export function Detail() {
   const handleClose = () => {
     setShow(false);
   };
-  const reviewSubmit = async (path: string, payload: Review) => {
+  const submitReview = async (path: string, payload: Review) => {
     const response = await fetch(`${API_BASE_URL}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -165,7 +165,7 @@ export function Detail() {
       userId: user.Id
     };
     const path = `${API_BASE_URL}/api/review/submit`;
-    console.log( review )
+    
   };
 
   return (
