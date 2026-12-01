@@ -26,7 +26,7 @@ export function Header(props: HeaderProps) {
         { name: 'Dashboard', path: '/dashboard'}, 
         { name: 'Logout', path: '/logout'}
     ]
-
+    // read the VITE_API_URL value in the env file in /frontend
     const API_BASE_URL = import.meta.env.VITE_API_URL
 
     const NavItems = NavObjects.map( (item,key) => {
@@ -44,10 +44,6 @@ export function Header(props: HeaderProps) {
         navigate(`${API_BASE_URL}/search/${queryString}`)
     }
 
-    // useEffect( () => {
-    //    //console.log(user)
-    // }, [isAuthenticated,user])
-
 
     return (
         <Navbar expand="lg" className="bg-info-subtle" data-bs-theme="dark">
@@ -56,19 +52,21 @@ export function Header(props: HeaderProps) {
                     <img src={props.image} style={{ width: "80px" }} />
                     {props.title}
                 </Navbar.Brand>
-               { (user) ? <Navbar.Text>Hello {user.Name}</Navbar.Text> : '' }
+              
                 <Form id='SearchForm' onSubmit={searchHandler} method='get' className='flex-grow-1' style={{maxWidth:'50vw'}}>
                     <InputGroup>
                         <Form.Control type='search' name='query' placeholder='Search for a product' />
                         <Button type='submit' variant='dark'>Search</Button>
                     </InputGroup>
                 </Form>
+                 
                 <Navbar.Toggle aria-controls="main-nav" />
                 <Navbar.Collapse id="main-nav" className='flex-grow-0'>
                     <Nav className="ms-auto">
                         {NavItems}
                     </Nav>
                 </Navbar.Collapse>
+                { (user) ? <Navbar.Text>Hello {user.Name}</Navbar.Text> : '' }
             </Container>
         </Navbar>
     )
