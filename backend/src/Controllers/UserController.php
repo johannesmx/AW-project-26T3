@@ -63,11 +63,14 @@ class UserController
             $userStmt->close();
             // end transaction
             $this -> db -> commit();
+            $userId = (int) $this -> db -> insert_id;
+
 
             $user = [
                 'Id' => $account_id,
                 'Email' => $email,
                 'Name' => $name,
+                'UserId' => $userId
             ];
 
             // Authenticate immediately after registration by setting the JWT cookie
@@ -118,7 +121,8 @@ class UserController
         Account.AccountID AS Id,
         Email,
         Password,
-        User.Name
+        User.Name AS Name,
+        User.UserID AS UserID
         FROM Account
         INNER JOIN User
         ON Account.AccountID = User.AccountID
@@ -145,6 +149,7 @@ class UserController
                 'Id' => (int) $account['Id'],
                 'Email' => (string) $account['Email'],
                 'Name' => (string) $account['Name'],
+                'UserId' => (int) $account['UserID']
             ];
 
             $this->issueSessionCookie($user);
