@@ -1,12 +1,15 @@
 import Container from 'react-bootstrap/Container'
 import Nav from 'react-bootstrap/Nav'
 import Navbar from 'react-bootstrap/Navbar'
+
 import Form from 'react-bootstrap/Form'
 import { NavLink, useNavigate } from 'react-router'
 import InputGroup from 'react-bootstrap/InputGroup'
 import Button from 'react-bootstrap/Button'
 import { useAuth } from '../hooks/useAuth'
 import {useEffect} from 'react'
+
+import {UserMenu} from '../components/UserMenu'
 
 interface HeaderProps {
     title: string
@@ -21,11 +24,7 @@ export function Header(props: HeaderProps) {
         { name: 'Login', path: '/login'},
         { name: 'Register', path: '/register'}
     ] :
-    [
-        { name: 'Home', path: '/'}, 
-        { name: 'Dashboard', path: '/dashboard'}, 
-        { name: 'Logout', path: '/logout'}
-    ]
+    []
     // read the VITE_API_URL value in the env file in /frontend
     const API_BASE_URL = import.meta.env.VITE_API_URL
 
@@ -43,7 +42,18 @@ export function Header(props: HeaderProps) {
         const queryString = data.get('query')
         navigate(`${API_BASE_URL}/search/${queryString}`)
     }
-
+    const UserProfile = () => {
+        return (<img style={{maxWidth:'40px'}} src='/images/profiles/DefaultProfile.png'/>)
+    }
+    // const UserMenu = () => {
+    //     return (!isAuthenticated) ? null : 
+    //     ( 
+    //     <NavDropdown align='end' title={<UserProfile/>}>
+    //         <NavDropdown.Item as={NavLink} to='/dashboard' href='/dashboard'>{user.Name}</NavDropdown.Item>
+    //         <NavDropdown.Item as={NavLink} to='/logout' href='/logout'>Logout</NavDropdown.Item>
+    //     </NavDropdown>
+    //     )
+    // }
 
     return (
         <Navbar expand="lg" className="bg-info-subtle" data-bs-theme="dark">
@@ -62,11 +72,11 @@ export function Header(props: HeaderProps) {
                  
                 <Navbar.Toggle aria-controls="main-nav" />
                 <Navbar.Collapse id="main-nav" className='flex-grow-0'>
-                    <Nav className="ms-auto">
+                    <Nav className="ms-auto align-items-center">
                         {NavItems}
+                        <UserMenu auth={isAuthenticated}/>
                     </Nav>
                 </Navbar.Collapse>
-                { (user) ? <Navbar.Text>Hello {user.Name}</Navbar.Text> : '' }
             </Container>
         </Navbar>
     )
