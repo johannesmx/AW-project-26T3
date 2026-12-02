@@ -10,6 +10,8 @@ import { Login } from './views/Login'
 import { Register } from './views/Register'
 import { SearchResult } from './views/SearchResult'
 import { Dashboard } from './views/Dashboard'
+import { Profile } from './views/Profile'
+import { Reviews } from './views/Reviews'
 import { Logout } from './views/Logout'
 // components
 import { Header } from './components/Header'
@@ -31,6 +33,8 @@ function App() {
           <Route path="product/:productid" element={<Detail />} />
           <Route path="search/:query" element={ <SearchResult/> } />
           <Route path="dashboard" element={ <Dashboard/> } />
+          <Route path="reviews" element={ <Reviews/> } />
+          <Route path="profile" element={ <Profile/> } />
           <Route path="logout" element={ <Logout/> } />
         </Routes>
       </Container>

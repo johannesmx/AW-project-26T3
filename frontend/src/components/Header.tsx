@@ -42,9 +42,9 @@ export function Header(props: HeaderProps) {
         const queryString = data.get('query')
         navigate(`${API_BASE_URL}/search/${queryString}`)
     }
-    const UserProfile = () => {
-        return (<img style={{maxWidth:'40px'}} src='/images/profiles/DefaultProfile.png'/>)
-    }
+    // const UserProfile = () => {
+    //     return (<img style={{maxWidth:'40px'}} src='/images/profiles/DefaultProfile.png'/>)
+    // }
     // const UserMenu = () => {
     //     return (!isAuthenticated) ? null : 
     //     ( 
@@ -74,7 +74,7 @@ export function Header(props: HeaderProps) {
                 <Navbar.Collapse id="main-nav" className='flex-grow-0'>
                     <Nav className="ms-auto align-items-center">
                         {NavItems}
-                        <UserMenu auth={isAuthenticated}/>
+                        <UserMenu auth={isAuthenticated} user={user}/>
                     </Nav>
                 </Navbar.Collapse>
             </Container>
