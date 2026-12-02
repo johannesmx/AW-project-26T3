@@ -122,7 +122,7 @@ class UserController
         Email,
         Password,
         User.Name AS Name,
-        User.UserID AS UserID
+        User.UserID AS UserId
         FROM Account
         INNER JOIN User
         ON Account.AccountID = User.AccountID
@@ -149,7 +149,7 @@ class UserController
                 'Id' => (int) $account['Id'],
                 'Email' => (string) $account['Email'],
                 'Name' => (string) $account['Name'],
-                'UserId' => (int) $account['UserID']
+                'UserId' => (int) $account['UserId']
             ];
 
             $this->issueSessionCookie($user);
@@ -184,6 +184,7 @@ class UserController
                 'Id' => (int) $claims['sub'],
                 'Email' => (string) ($claims['email'] ?? ''),
                 'Name' => (string) ($claims['name'] ?? ''),
+                'UserId' => (string) ($claims['uid'] ?? ''),
             ],
         ]);
     }
@@ -202,6 +203,7 @@ class UserController
             'sub' => $user['Id'],
             'email' => $user['Email'],
             'name' => $user['Name'],
+            'uid' => $user['UserId'],
         ]);
         $this->jwt->setAuthCookie($token);
     }
